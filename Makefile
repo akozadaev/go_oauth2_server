@@ -5,9 +5,9 @@
 
 # ==================== РАЗРАБОТКА ====================
 
-tools: ## 🛠 Установка всех утилит (golangci-lint v2.13.0 — см. .golangci.yml version 2)
+tools: ## 🛠 Установка всех утилит (golangci-lint v2.16.0 — см. .golangci.yml version 2)
 	go install github.com/mgechev/revive@latest
-	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.13.0
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 
 generate: ## 📦 Генерация всего, что помечено //go:generate
 	go generate ./...
@@ -35,7 +35,7 @@ test-coverage: ## 🧪 Покрытие тестами
 lint-full: ## 🧼 Полный линтинг с golangci-lint
 	@if ! [ -x "$$(command -v golangci-lint)" ]; then \
 		echo "Installing golangci-lint..."; \
-		curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(shell go env GOPATH)/bin v2.13.0; \
+		curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(shell go env GOPATH)/bin v2.16.0; \
 	fi
 	golangci-lint config verify
 	golangci-lint run ./...
@@ -43,7 +43,7 @@ lint-full: ## 🧼 Полный линтинг с golangci-lint
 lint-fix: ## 🧼 Автофиксы линтера
 	@if ! [ -x "$$(command -v golangci-lint)" ]; then \
 		echo "Installing golangci-lint..."; \
-		curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $$(go env GOPATH)/bin v2.13.0; \
+		curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $$(go env GOPATH)/bin v2.16.0; \
 	fi
 	golangci-lint config verify
 	golangci-lint run --fix ./...
